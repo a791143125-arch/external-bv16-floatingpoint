@@ -28,6 +28,8 @@
 #ifndef BITPACK_H
 #define BITPACK_H
 
+#include "typedef.h"
+
 void BV16_BitPack(UWord8 * PackedStream, struct BV16_Bit_Stream * BitStruct );
 void BV16_BitUnPack(UWord8 * PackedStream, struct BV16_Bit_Stream * BitStruct );
 
