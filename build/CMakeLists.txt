@@ -40,6 +40,10 @@ message("-- Package file name is ${CPACK_PACKAGE_FILE_NAME}")
 
 set(CPACK_SOURCE_PACKAGE_FILE_NAME ${CPACK_PACKAGE_FILE_NAME})
 
-configure_file("rpm/bv16.spec.cmake" "${PROJECT_SOURCE_DIR}/bv16.spec" @ONLY)
+if(UNIX AND NOT APPLE)
+	# WARNING: Generating a file in the source directory is not a good idea when building
+	# for multiple architectures
+	configure_file("rpm/bv16.spec.cmake" "${PROJECT_SOURCE_DIR}/bv16.spec" @ONLY)
+endif()
 
 include(CPack)
